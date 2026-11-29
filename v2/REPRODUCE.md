@@ -66,6 +66,7 @@ preprocessed epochs in a private dataset.
 | Output | Command | Results folder |
 |---|---|---|
 | Study 3 table and text (data check, mood, EEG change, decoding, EEG-mood correlations, sensitivity analyses) | `python -I code/scripts/insitu_chen2016.py --data <extracted Zenodo 55847 folder> --quest <questionnaire csv> --out results` (CPU, about 2 h; also `kaggle/kernel_insitu_chen2016`, built by its `build.sh`) | `insitu_chen2016_*` |
+| Published exponent-mood correlations with the matched estimator; partial for site and with the baseline exponent (Table 8, panel C) | `python -I code/scripts/insitu_exponent_mood.py <spectra.npz> <questionnaire csv> results` and `python -I code/scripts/insitu_exponent_mood_checks.py <spectra.npz> <questionnaire csv> results` | `insitu_exponent_mood_*`, `insitu_exponent_mood_checks_*` |
 | Check of the spectral-exponent definition (84 definitions) | Kaggle kernel `kaggle/kernel_insitu_spectra` (saves the spectra), then `python -I code/scripts/insitu_exponent_check.py <spectra.npz> results` | `insitu_exponent_check_*` |
 
 ## 5. Figures

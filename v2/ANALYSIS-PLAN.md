@@ -168,3 +168,10 @@ analysis is recorded here before it is run.
   mean-averaged spectrum over 1-45 Hz and an electrode-paired test; tested over participants the difference is
   not significant, the electrode-paired test is significant in both directions across definitions, and the change
   from baseline is significant in none. No conclusion rests on this check alone.
+- **22:10, after seeing the 20:47 result, diagnostic (not planned).** The published correlations of the exponent with
+  the change in fatigue and vigour were re-tested with the estimator that recovered the published exponent values
+  (declared before computing). They reproduce (r = -0.41 and 0.45, against -0.41 and 0.44 published), which also
+  supports the matching of questionnaire and EEG files. Two further checks, declared before computing: both
+  correlations hold within each site (partial r = -0.39 and 0.43); the fatigue correlation is already present with the
+  baseline exponent recorded before the view (r = -0.36), the vigour correlation is not (0.12). Uncorrected; reported
+  in Table 8, panel C, as a re-test, not a gain.

@@ -705,6 +705,20 @@ def main():
         define("insitu", "xc@pub@t", f"{b.t_electrode_paired:.2f}")
         define("insitu", "xc@pub@p", f"{b.p_electrode_paired:.3f}")
         define("insitu", "xc@pub@ppart", f"{b.p_post:.2f}")
+    # post hoc (declared 29 Nov 2026 22:1x): published exponent-mood correlations with the matched estimator, and
+    # whether they hold within site and before the view
+    dm, dk = latest("insitu_exponent_mood_2*"), latest("insitu_exponent_mood_checks_*")
+    fpv = lambda v: "$<$0.001" if v < 0.001 else f"{v:.3f}"
+    if dm is not None:
+        for r in pd.read_csv(dm / "summary.csv").itertuples():
+            define("insitu", f"xm@{r.measure}@r", f"{r.r:.2f}")
+            define("insitu", f"xm@{r.measure}@p", fpv(r.p))
+    if dk is not None:
+        for r in pd.read_csv(dk / "summary.csv").itertuples():
+            define("insitu", f"xm@{r.measure}@{r.exponent_of}@r", f"{r.r:.2f}")
+            define("insitu", f"xm@{r.measure}@{r.exponent_of}@p", fpv(r.p))
+            define("insitu", f"xm@{r.measure}@{r.exponent_of}@rpart", f"{r.r_partial_site:.2f}")
+            define("insitu", f"xm@{r.measure}@{r.exponent_of}@ppart", fpv(r.p_partial_site))
     # ---- values behind Table 5 for the comparison figure (published value, ours, interval)
     forest = []
     # EAV comparisons in the figure: the strictest published splits (P1, P3). P2 (Gong et al.) is left out by the
