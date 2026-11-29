@@ -139,3 +139,7 @@ analysis is recorded here before it is run.
   28 November 23:10, the P2 result is not reported as a gain over the published model and is moved to the section on
   evaluation protocols. Checks: the reference pipeline reproduced its saved P2 (84.9%) and P4 (79.4%) values; EEGNet
   reached 49.3% under P1 against the published 60.0% with the same settings, which the paper states as a caveat.
+- **29 Nov, 16:26, presentation of saved results.** Equivalence table for the two Study 1 primary comparisons (both
+  one-sided p values, 90% and 95% intervals, participant-level paired differences; same test as declared on
+  26 Nov) and a lockbox table with each lockbox participant's accuracy next to their cross-validation accuracy.
+  Nothing rerun; the lockbox was not rescored.

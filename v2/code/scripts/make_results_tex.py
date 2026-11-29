@@ -125,6 +125,11 @@ def main():
             # personal deviation: only models that see EEG (scene-only models are 0 by construction)
             if model.startswith(("eeg", "fusion", "ctrl_eeg", "ctrl_fusion")) and any(c != "--" for c in cells["deviation"]):
                 dev_rows.append(f"{label} & " + " & ".join(cells["deviation"]) + r" \\")
+        # range of the EEG and fusion correlations for personal deviations (text; the table was dropped 29 Nov)
+        dv = s[(s["mode"] == "deviation") & s.model.str.startswith(("eeg", "fusion")) & s.target.isin(TARGETS)]
+        if len(dv):
+            define("val", "devmin", f"{dv.r.min():.2f}")
+            define("val", "devmax", f"{dv.r.max():.2f}")
 
     # ---- Study 1 (re-run of the original design), accuracy in percent
     def pct(v):
@@ -276,6 +281,30 @@ def main():
             define("equiv", f"{r.comparison}@ci", f"{r.ci90_lo:.1f} to {r.ci90_hi:.1f}")
             define("equiv", f"{r.comparison}@p", "$<$ 0.001" if r.p_tost < 0.001 else f"$=$ {r.p_tost:.3f}")
             define("equiv", f"{r.comparison}@margin", f"{r.margin:.0f}")
+            if hasattr(r, "p_lower"):                       # reporting columns added 29 Nov 2026 (same test)
+                fp = lambda v: "$<$0.001" if v < 0.001 else f"{v:.3f}"
+                define("equiv", f"{r.comparison}@plower", fp(r.p_lower))
+                define("equiv", f"{r.comparison}@pupper", fp(r.p_upper))
+                define("equiv", f"{r.comparison}@ptost", fp(r.p_tost))
+                define("equiv", f"{r.comparison}@ci90", f"{r.ci90_lo:.1f}, {r.ci90_hi:.1f}")
+                z = lambda v: 0.0 if abs(v) < 0.05 else v          # no "-0.0"
+                define("equiv", f"{r.comparison}@median", f"{z(r.median_diff):.1f}")
+                define("equiv", f"{r.comparison}@iqr", f"{z(r.q1_diff):.1f}, {z(r.q3_diff):.1f}")
+                define("equiv", f"{r.comparison}@signs", f"{r.n_positive}/{r.n_negative}/{r.n_zero}")
+    # ---- lockbox, per participant (presentation of the saved lockbox run, declared 29 Nov 2026)
+    dl, dc = latest("study1v2_lockbox_*"), latest("study1v2_cv_*")
+    if dl is not None and dc is not None:
+        L = pd.read_csv(dl / "per_subject.csv").pivot(index="subject", columns="condition", values="acc_trial")
+        C = pd.read_csv(dc / "per_subject.csv").pivot(index="subject", columns="condition", values="acc_trial")
+        cols = ["eeg_logreg", "eeg_tower", "proposed", "pecm", "pecm_matched_random"]
+        rows = []
+        for subj in sorted(L.index):
+            vals = [pct(L.loc[subj, "eeg_logreg"]), pct(C.loc[subj, "eeg_logreg"])] + [pct(L.loc[subj, c]) for c in cols[1:]]
+            rows.append(r"\hlrow " + f"{subj} & " + " & ".join(vals) + r" \\")
+        (MS / "results_lockbox_rows.tex").write_text(texify("\n".join(rows)) + "\n")
+        d_cv = 100 * (L["eeg_logreg"] - C.loc[L.index, "eeg_logreg"])
+        define("lockcv", "eeg_logreg@diffmean", f"{d_cv.mean():+.1f}".replace("+", "+"))
+        define("lockcv", "eeg_logreg@diffrange", f"{d_cv.min():+.1f} to {d_cv.max():+.1f}")
     # ---- descriptive: composition shares against scene-mean ratings (scene-composition figure, declared 26 Nov)
     rho_csv = PROJECT_ROOT / "figures" / "data" / "fig_scene_composition_rho.csv"
     if rho_csv.exists():
