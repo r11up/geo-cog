@@ -48,6 +48,9 @@ v2/
   not redistributed here. Set `EAV_ROOT` to the local copy.
 - **Urban Appraisal**: OpenNeuro ds006850 and the authors' stimulus repository. Set `URBEEG_DATA`.
 - **Sentinel-2 / OpenStreetMap**: read on the fly (no account needed).
+- **Environmental grid**: the Astana grid used in the paper (`astana_grid.csv`, with column
+  definitions and sources) is archived at Zenodo, doi:10.5281/zenodo.24643234.
+  `code/scripts/prep_eav.py` rebuilds it from Sentinel-2 and OpenStreetMap.
 
 Derived files and results are written to `v2/derived/` and `v2/results/` (override with
 `URBEEG_DERIVED` and `URBEEG_RESULTS`).
