@@ -1,7 +1,6 @@
 # geo-cog v2: revision code
 
-Code for the revised manuscript *Neuro-Geospatial Modelling of EEG Affective States: A Test of
-Literature-Informed Environmental Priors, Protocol-Matched Benchmarks and a Co-Registered Extension*. Version 1 (the repository root) is the
+Code for the revised manuscript *Neuro-Geospatial Modelling of EEG Affective States Using Literature-Informed and Co-Registered Environmental Context*. Version 1 (the repository root) is the
 code of the original submission and is kept unchanged.
 
 ## What v2 adds
