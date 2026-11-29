@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the accompanying paper and dataset where appropriate."
+
+title: "geo-cog: code for Neuro-Geospatial Modelling of EEG Affective States"
+version: 2.0.0
+date-released: 2026-11-29
+type: software
+
+abstract: >-
+  Analysis code for "Neuro-Geospatial Modelling of EEG Affective States: A Test of
+  Literature-Informed Environmental Priors, Protocol-Matched Benchmarks and a
+  Co-Registered Extension". It builds the environmental grid from Sentinel-2 and
+  OpenStreetMap, runs the EAV and Urban Appraisal analyses, and produces every
+  figure and table (see v2/REPRODUCE.md). The EAV EEG data are not included; they
+  are available from their creators on authorised request.
+
+authors:
+  - family-names: Poudel
+    given-names: Utsav
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology"
+  - family-names: Aryal
+    given-names: Jagannath
+    affiliation: "Department of Infrastructure Engineering, The University of Melbourne"
+  - family-names: Vairavasundaram
+    given-names: Subramaniyaswamy
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology"
+
+repository-code: https://github.com/r11up/geo-cog
+
+license: MIT
+
+keywords:
+  - affective computing
+  - EEG
+  - health geography
+  - environmental exposure
+  - Sentinel-2
+  - OpenStreetMap
+  - multimodal learning
+
+references:
+  - type: dataset
+    authors:
+      - family-names: Poudel
+        given-names: Utsav
+      - family-names: Aryal
+        given-names: Jagannath
+      - family-names: Vairavasundaram
+        given-names: Subramaniyaswamy
+    title: "Processed Environmental Exposure Grids and Spatial Features for Neuro-Geospatial Integration"
+    year: 2026
+    doi: 10.5281/zenodo.20389600
+    url: https://doi.org/10.5281/zenodo.20389600
