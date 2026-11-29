@@ -660,8 +660,9 @@ def main():
                 for m in A.index:
                     k = m.replace("POMS ", "").replace(" change", "").lower()
                     r = A.loc[m]
-                    define("insitu", f"c4a@{k}@nature", f"{r.mean_nature:+.1f}")
-                    define("insitu", f"c4a@{k}@urban", f"{r.mean_urban:+.1f}")
+                    sign = "+" if m.startswith("POMS") else ""          # changes carry a sign, levels do not
+                    define("insitu", f"c4a@{k}@nature", f"{r.mean_nature:{sign}.1f}")
+                    define("insitu", f"c4a@{k}@urban", f"{r.mean_urban:{sign}.1f}")
                     define("insitu", f"c4a@{k}@diff", f"{r['diff']:.1f} [{r.ci95_lo:.1f}, {r.ci95_hi:.1f}]")
                     define("insitu", f"c4a@{k}@g", f2(r.hedges_g))
                     define("insitu", f"c4a@{k}@p", fp(r.p_welch))
