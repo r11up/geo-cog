@@ -143,3 +143,28 @@ analysis is recorded here before it is run.
   one-sided p values, 90% and 95% intervals, participant-level paired differences; same test as declared on
   26 Nov) and a lockbox table with each lockbox participant's accuracy next to their cross-validation accuracy.
   Nothing rerun; the lockbox was not rescored.
+- **18:38, before running (in-situ exposure).** Open data of Chen, He and Yu (2016; PeerJ 4:e2210; Zenodo
+  10.5281/zenodo.55847, CC0): 32 students randomised to sit at a wooded garden or at a traffic island under an
+  elevated highway (16 each); 14-channel EEG at the site while facing a wall (eyes open and closed, view excluded),
+  then 10-20 min facing the site; mood (POMS) before and after. Unit: participant. Primary: the group difference in
+  the change from the same-site eyes-open baseline to exposure in global log alpha, theta and beta power and the
+  spectral exponent (permutation test, Hedges g, bootstrap interval, Holm over four); and the correlation of these
+  EEG changes with the change in total mood disturbance, partial for group (Holm over four). Also: the published
+  exponent difference and exponent-mood correlations as reproduction checks; site decoding from exposure, baseline and
+  their difference (logistic regression, repeated stratified 4-fold over participants, label-permutation p), where
+  'EEG tracks the viewed site' requires the change or exposure to decode and the baseline not to. Quality rules fixed
+  from an outcome-blind scan: channels with robust SD > 100 uV or > 3x the file median are left out; a period whose
+  median channel SD exceeds 3x the median over all files is dropped. Sensitivity: as deposited, last 10 min only,
+  average reference. One site per condition, so site and condition cannot be separated.
+  This entry was recorded locally at the time shown and committed to this repository with the results below.
+- **20:42, result (in-situ exposure).** Mood changed with the site as originally reported (total mood
+  disturbance, p = 0.007). The change in EEG from the same-site baseline did not differ between the sites for any
+  of the four primary measures (Holm-adjusted p = 1.0). The site could be decoded from the baseline recorded
+  without the view (AUC 0.81, p = 0.010) but not from the exposure (0.49); by the rule above, the site information
+  in the EEG is attributed to the site or the groups, not the view. The published spectral-exponent difference
+  and its correlations with mood did not reproduce with the planned (median-averaged) spectrum.
+- **20:47, after seeing that result, diagnostic (not planned).** The exponent was recomputed under 84 definitions
+  (spectral estimate, fitting range, frequency spacing, quality rules). The published values are recovered with a
+  mean-averaged spectrum over 1-45 Hz and an electrode-paired test; tested over participants the difference is
+  not significant, the electrode-paired test is significant in both directions across definitions, and the change
+  from baseline is significant in none. No conclusion rests on this check alone.

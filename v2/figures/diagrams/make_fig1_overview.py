@@ -1,11 +1,11 @@
-"""Figure 1: overview of the two studies, from data to what is tested. Compact canvas so that text and
+"""Figure 1: overview of the three studies, from data to what is tested. Compact canvas so that text and
 icons stay legible at the width of the printed page."""
 from pathlib import Path
 
 from drawio_lib import Diagram
 
 A = Path(__file__).resolve().parents[1] / "graphics" / "assets"
-d = Diagram("Study overview", 944, 626)
+d = Diagram("Study overview", 944, 918)
 BLUE, GREEN, PURPLE, INK, MUTED = "#4A7FB5", "#6A9F4B", "#8064A2", "#1F2328", "#5B6270"
 H, T, B, S = 19, 17, 16, 15                                    # header, title, body, small font sizes
 COLS = [(18, 210, "Data"), (250, 230, "How they are linked"), (502, 210, "Models"), (734, 200, "What is tested")]
@@ -80,5 +80,33 @@ text(740, 380, 190, 222, "<b>Unseen people × unseen scenes</b> (crossed 5 × 4 
      "shuffled scenes, low-level image statistics<br><b>Decoding</b> greenery from EEG<br>"
      "<b>Published benchmark</b> (group means)", S, align="left")
 row_arrows(490, GREEN)
+
+# ======================= Study 3: in-situ exposure (Chen, He and Yu 2016)
+ORANGE = "#D9822B"
+d.panel(8, 628, 936, 282, "", "out")
+text(18, 632, 760, 28, "<b>Study 3 · in situ</b>&nbsp;&nbsp;EEG and mood recorded at the site of a real exposure", T,
+     "#8A4A12", "left")
+d.image(22, 666, 62, 62, A / "eeg_head.png")
+text(90, 668, 140, 60, "32 people<br>14-ch EEG", S, align="left")
+text(18, 730, 210, 26, "randomised, 16 per site", S)
+d.image(28, 762, 150, 58, A / "insitu_sites.png")
+text(178, 760, 56, 64, "garden<br><br>traffic<br>island", 13, align="left")
+text(18, 828, 210, 60, "seat view: greenery, built, other<br>(from the original report)", S)
+d.box(250, 664, 230, 236, "", "out", fill="#FDF5EC")
+text(250, 668, 230, 26, "<b>Measured at the site</b>", B, "#8A4A12")
+d.box(262, 700, 96, 66, "facing a wall<br>eyes open,<br>eyes closed", "grey", size=13, fill="#FFFFFF")
+d.arrow(pts=[(360, 733), (374, 733)], color=ORANGE, width=3)
+d.box(376, 700, 92, 66, "facing the site<br>10–20 min", "out", size=13, fill="#FFFFFF")
+text(256, 770, 218, 26, "mood (POMS) before and after", S)
+text(256, 796, 218, 96, "the baseline keeps the site's sound and climate, not the view<br><br>"
+     "<b>common support:<br>the person at the site</b>", S)
+d.box(502, 664, 210, 236, "", "grey", fill="#FFFFFF")
+text(510, 672, 196, 222, "<b>EEG</b>: band power and spectral exponent, per person<br><b>Decoding</b>: logistic "
+     "regression, 4-fold over people<br><b>Mood</b>: POMS, restorativeness", S, align="left")
+d.box(734, 664, 200, 236, "", "grey", fill="#FFFFFF")
+text(740, 672, 190, 222, "<b>Primary</b>: EEG change from the same-site baseline, garden vs traffic island<br>"
+     "<b>Mood</b>: change, and its link to EEG change<br><b>Control</b>: decoding the site from the baseline "
+     "(view excluded)<br><b>Re-test</b> of the published results", S, align="left")
+row_arrows(782, ORANGE)
 d.save("fig1_overview.drawio")
 print("wrote fig1_overview.drawio")

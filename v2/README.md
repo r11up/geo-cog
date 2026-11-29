@@ -23,6 +23,14 @@ ICLabel), scene composition from semantic segmentation, low-level image statisti
 (ERP, Riemannian, stacking), deep models (EEGNet, EEG-Conformer, a dual tower with token-level
 cross-attention) and controls, evaluated on unseen people x unseen scenes with crossed folds.
 
+**Study 3, in-situ exposure (Chen, He and Yu 2016; Zenodo 10.5281/zenodo.55847, CC0).** EEG (14 channels)
+recorded while 32 people sat at a randomly assigned garden or traffic island, after a baseline at the same
+site facing a wall, with mood (POMS) before and after. Participant-level spectral features, quality rules,
+the change from the same-site baseline compared between sites (permutation tests, Holm), site decoding
+from exposure, baseline and their difference (label-permutation p), EEG-mood correlations, re-tests of the
+published results and a check of the spectral-exponent definition (`code/scripts/insitu_chen2016.py`,
+`insitu_exponent_check.py`; Kaggle kernels `kernel_insitu_chen2016`, `kernel_insitu_spectra`).
+
 ## Reproducing and the analysis plan
 
 `REPRODUCE.md` maps every table, figure and number of the manuscript to the script or Kaggle kernel that
@@ -46,6 +54,8 @@ v2/
 - **EAV**: request access through the dataset's Zenodo record (data usage agreement). The data are
   not redistributed here. Set `EAV_ROOT` to the local copy.
 - **Urban Appraisal**: OpenNeuro ds006850 and the authors' stimulus repository. Set `URBEEG_DATA`.
+- **In-situ EEG (Study 3)**: Zenodo doi:10.5281/zenodo.55847 (one .rar archive; EEG text files and the
+  questionnaire). Pass the extracted folder with `--data` and the questionnaire with `--quest`.
 - **Sentinel-2 / OpenStreetMap**: read on the fly (no account needed).
 - **Environmental grid**: the Astana grid used in the paper (`astana_grid.csv`, with column
   definitions and sources) is archived at Zenodo, doi:10.5281/zenodo.24643234.

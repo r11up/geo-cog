@@ -61,11 +61,18 @@ preprocessed epochs in a private dataset.
 | Grayscale and phase-scrambled image controls; Mask2Former (ADE20K, Cityscapes) and SegFormer-B5 segmentations | Kaggle kernel `kaggle/kernel_vision6` | `vision6/` |
 | Tests of the prior's assumptions, variance partition, residual greenery, design-code check | `python -I code/scripts/prior_validity.py --shares results/vision6/segmentation_shares_v6.csv` | `priorvalidity_*` |
 
+## 4b. Study 3: in-situ exposure
+
+| Output | Command | Results folder |
+|---|---|---|
+| Study 3 table and text (data check, mood, EEG change, decoding, EEG-mood correlations, sensitivity analyses) | `python -I code/scripts/insitu_chen2016.py --data <extracted Zenodo 55847 folder> --quest <questionnaire csv> --out results` (CPU, about 2 h; also `kaggle/kernel_insitu_chen2016`, built by its `build.sh`) | `insitu_chen2016_*` |
+| Check of the spectral-exponent definition (84 definitions) | Kaggle kernel `kaggle/kernel_insitu_spectra` (saves the spectra), then `python -I code/scripts/insitu_exponent_check.py <spectra.npz> results` | `insitu_exponent_check_*` |
+
 ## 5. Figures
 
 | Figure | Command |
 |---|---|
-| 1, 3, 4 (diagrams) | `python figures/diagrams/make_fig1_overview.py`, `make_fig3_architecture.py`, `make_fig5_protocol.py`, then export with the draw.io CLI |
+| 1, 3, 4 (diagrams) | `python figures/graphics/make_insitu_assets.py`, `python figures/diagrams/make_fig1_overview.py`, `make_fig3_architecture.py`, `make_fig5_protocol.py`, then export with the draw.io CLI |
 | 2 (study area) | `python figures/graphics/make_assets.py` |
 | 5 (scene composition and its correlation with the ratings) | `python -I code/scripts/fig_scene_composition.py` |
 | 6 (decoding over time) | `python -I code/scripts/fig_decoding_time.py` |

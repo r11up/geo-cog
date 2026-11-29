@@ -589,6 +589,121 @@ def main():
             define("sboot", key, f"{r.mean_r:.3f} [{r.lo:.3f}, {r.hi:.3f}]")
             define("sboot", f"{key}@ci", f"{r.lo:.3f}, {r.hi:.3f}")
 
+    # ---- in-situ exposure, Chen, He and Yu (2016) data (declared 29 Nov 2026, 18:27, with amendments; Kaggle
+    # geocog-insitu-chen2016) and the post-hoc exponent-definition check (declared 29 Nov 2026 after C1)
+    di = latest("insitu_chen2016_*")
+    if di is not None and (di / "summary.json").exists():
+        fp = lambda v: "$<$0.001" if v < 0.001 else f"{v:.3f}"
+        f2 = lambda v: f"{(0.0 if abs(v) < 0.005 else v):.2f}"
+        S = json.load(open(di / "summary.json"))
+        c0 = S["C0_main"]
+        define("insitu", "c0@mean", f2(c0["mean_ec_minus_eo"]))
+        define("insitu", "c0@npos", f"{c0['n_positive']} of {c0['n']}")
+        define("insitu", "c0@p", fp(c0["p"]))
+        c1, c1e = S["C1_participant_main"], S["C1_electrode_paired_main"]
+        define("insitu", "c1@nature", f2(c1["mean_nature"]))
+        define("insitu", "c1@urban", f2(c1["mean_urban"]))
+        define("insitu", "c1@diff", f"{c1['diff']:.2f} [{c1['ci95_lo']:.2f}, {c1['ci95_hi']:.2f}]")
+        define("insitu", "c1@g", f2(c1["hedges_g"]))
+        define("insitu", "c1@p", fp(c1["p_perm"]))
+        define("insitu", "c1@telec", f"{c1e['t']:.1f}")
+        define("insitu", "c1@pelec", fp(c1e["p"]))
+        qc = pd.read_csv(di / "qc_files.csv")
+        nb = qc["bad"].fillna("").map(lambda b: len([x for x in b.split(",") if x]))
+        define("insitu", "qc@nfiles", f"{len(qc)}")
+        define("insitu", "qc@clean", f"{int((nb == 0).sum())}")
+        define("insitu", "qc@onebad", f"{int((nb == 1).sum())}")
+        define("insitu", "qc@morebad", f"{int((nb > 1).sum())}")
+        define("insitu", "qc@medrsd", f"{qc.med_rsd.median():.0f}")
+        feat = pd.read_csv(di / "features_main.csv")
+        post = feat[feat.period == "post"].n_sec / 60
+        define("insitu", "post@minmin", f"{post.min():.1f}")
+        define("insitu", "post@maxmin", f"{post.max():.1f}")
+        base = feat[feat.period.isin(["open", "close"])].n_sec / 60
+        define("insitu", "base@meanmin", f"{base.mean():.1f}")
+        for v in ("main", "s0_asdeposited", "s1_last10min", "s2_car"):
+            C2 = pd.read_csv(di / f"C2_{v}.csv").set_index("measure")
+            tag = "" if v == "main" else f"{v.split('_')[0]}@"
+            for m in C2.index:
+                k = m.replace(" (secondary)", "")
+                r = C2.loc[m]
+                define("insitu", f"c2@{tag}{k}@nature", f"{r.mean_nature:+.2f}".replace("+", "+"))
+                define("insitu", f"c2@{tag}{k}@urban", f"{r.mean_urban:+.2f}")
+                define("insitu", f"c2@{tag}{k}@diff", f"{r['diff']:.2f} [{r.ci95_lo:.2f}, {r.ci95_hi:.2f}]")
+                define("insitu", f"c2@{tag}{k}@g", f2(r.hedges_g))
+                define("insitu", f"c2@{tag}{k}@p", fp(r.p_perm))
+                if pd.notna(r.get("p_holm", np.nan)):
+                    define("insitu", f"c2@{tag}{k}@pholm", fp(r.p_holm))
+                for per in ("open", "post"):
+                    if pd.notna(r.get(f"{per}_mean_nature", np.nan)):
+                        define("insitu", f"c2@{tag}{k}@{per}@nature", f2(r[f"{per}_mean_nature"]))
+                        define("insitu", f"c2@{tag}{k}@{per}@urban", f2(r[f"{per}_mean_urban"]))
+            prim = C2.loc[["alpha", "theta", "beta", "exponent"]]
+            define("insitu", f"c2@{tag}nnature", f"{int(prim.n_nature.min())}")
+            define("insitu", f"c2@{tag}nurban", f"{int(prim.n_urban.min())}")
+            define("insitu", f"c2@{tag}gmin", f2(prim.hedges_g.min()))
+            define("insitu", f"c2@{tag}gmax", f2(prim.hedges_g.max()))
+            define("insitu", f"c2@{tag}pmin", fp(prim.p_perm.min()))
+            define("insitu", f"c2@{tag}pholmmin", fp(prim.p_holm.min()))
+            C3 = pd.read_csv(di / f"C3_{v}.csv").set_index("input")
+            for inp, k in (("E_minus_B", "change"), ("E", "exposure"), ("B", "baseline")):
+                r = C3.loc[inp]
+                define("insitu", f"c3@{tag}{k}@auc", f2(r.auc))
+                define("insitu", f"c3@{tag}{k}@ci", f"{r.ci95_lo:.2f}, {r.ci95_hi:.2f}")
+                define("insitu", f"c3@{tag}{k}@p", fp(r.p_perm))
+                define("insitu", f"c3@{tag}{k}@n", f"{int(r.n)}")
+            for inp, k in (("E minus B (AUC difference)", "expminusbase"), ("E_minus_B minus B (AUC difference)", "changeminusbase")):
+                r = C3.loc[inp]
+                define("insitu", f"c3@{tag}{k}", f"{r.auc:.2f} [{r.ci95_lo:.2f}, {r.ci95_hi:.2f}]")
+            if v == "main":
+                A = pd.read_csv(di / "C4a_main.csv").set_index("measure")
+                for m in A.index:
+                    k = m.replace("POMS ", "").replace(" change", "").lower()
+                    r = A.loc[m]
+                    define("insitu", f"c4a@{k}@nature", f"{r.mean_nature:+.1f}")
+                    define("insitu", f"c4a@{k}@urban", f"{r.mean_urban:+.1f}")
+                    define("insitu", f"c4a@{k}@diff", f"{r['diff']:.1f} [{r.ci95_lo:.1f}, {r.ci95_hi:.1f}]")
+                    define("insitu", f"c4a@{k}@g", f2(r.hedges_g))
+                    define("insitu", f"c4a@{k}@p", fp(r.p_welch))
+                    define("insitu", f"c4a@{k}@pperm", fp(r.p_perm))
+                    define("insitu", f"c4a@{k}@n", f"{int(r.n_nature)} and {int(r.n_urban)}")
+                prs = A.loc[["Fascination", "Coherence", "BeingAway", "Compatibility"]]
+                define("insitu", "c4a@prs@pmax", fp(prs.p_welch.max()))
+                B = pd.read_csv(di / "C4b_main.csv").set_index("measure")
+                for m in B.index:
+                    r = B.loc[m]
+                    define("insitu", f"c4b@{m}@rho", f2(r.rho_partial_group))
+                    define("insitu", f"c4b@{m}@p", fp(r.p_partial))
+                    define("insitu", f"c4b@{m}@pholm", fp(r.p_holm))
+                    define("insitu", f"c4b@{m}@n", f"{int(r.n)}")
+                define("insitu", "c4b@rhomin", f2(B.rho_partial_group.min()))
+                define("insitu", "c4b@rhomax", f2(B.rho_partial_group.max()))
+                define("insitu", "c4b@pholmmin", fp(B.p_holm.min()))
+                Cc = pd.read_csv(di / "C4c_main.csv")
+                for r in Cc.itertuples():
+                    k = "fatigue" if "Fatigue" in r.measure else "vigor"
+                    define("insitu", f"c4c@{k}@r", f2(r.r))
+                    define("insitu", f"c4c@{k}@pub", f2(r.published_r))
+    de = latest("insitu_exponent_check_*")
+    if de is not None:
+        X = pd.read_csv(de / "definitions.csv")
+        define("insitu", "xc@n", f"{len(X)}")
+        sig_p = X.p_post < 0.05
+        define("insitu", "xc@part@nsig", f"{int(sig_p.sum())}")
+        define("insitu", "xc@part@nsig@nu", f"{int((sig_p & (X.post_nature > X.post_urban)).sum())}")
+        define("insitu", "xc@part@nsig@un", f"{int((sig_p & (X.post_nature < X.post_urban)).sum())}")
+        sig_e = X.p_electrode_paired < 0.05
+        define("insitu", "xc@elec@nsig", f"{int(sig_e.sum())}")
+        define("insitu", "xc@elec@nsig@nu", f"{int((sig_e & (X.t_electrode_paired > 0)).sum())}")
+        define("insitu", "xc@elec@nsig@un", f"{int((sig_e & (X.t_electrode_paired < 0)).sum())}")
+        define("insitu", "xc@change@nsig", f"{int((X.p_change < 0.05).sum())}")
+        define("insitu", "xc@change@pmin", f"{X.p_change.min():.2f}")
+        b = X[(X.spectrum == "welch_mean") & (X.lo == 1) & (X.hi == 45) & (X.spacing == "linear") & (~X.qc)].iloc[0]
+        define("insitu", "xc@pub@nature", f"{b.post_nature:.2f}")
+        define("insitu", "xc@pub@urban", f"{b.post_urban:.2f}")
+        define("insitu", "xc@pub@t", f"{b.t_electrode_paired:.2f}")
+        define("insitu", "xc@pub@p", f"{b.p_electrode_paired:.3f}")
+        define("insitu", "xc@pub@ppart", f"{b.p_post:.2f}")
     # ---- values behind Table 5 for the comparison figure (published value, ours, interval)
     forest = []
     # EAV comparisons in the figure: the strictest published splits (P1, P3). P2 (Gong et al.) is left out by the
