@@ -3,12 +3,12 @@ message: "If you use this software, please cite it as below, and cite the accomp
 
 title: "geo-cog: code for Neuro-Geospatial Modelling of EEG Affective States"
 version: 2.0.0
-date-released: 2026-11-29
+date-released: 2026-12-02
 type: software
 
 abstract: >-
   Analysis code for "Neuro-Geospatial Modelling of EEG Affective States Using Literature-Informed and Co-Registered Environmental Context". It builds the environmental grid from Sentinel-2 and
-  OpenStreetMap, runs the EAV and Urban Appraisal analyses, and produces every
+  OpenStreetMap, runs the EAV, Urban Appraisal and in-situ (Chen, He and Yu 2016 open data) analyses, and produces every
   figure and table (see v2/REPRODUCE.md). The EAV EEG data are not included; they
   are available from their creators on authorised request.
 
