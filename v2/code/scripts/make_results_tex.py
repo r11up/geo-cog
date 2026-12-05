@@ -332,7 +332,7 @@ def main():
             "perpart_lr": "TS + DE/LP; LR per participant (training windows every 1 s)",
             "pooled_perpart_lr": "TS + DE/LP; mean of pooled and per-participant LR (training windows every 1 s)",
             "selftrain_lr": "TS + DE/LP; LR self-trained on the unlabeled test windows (transductive)",
-            "selftrain": "TS + DE/LP; LR self-trained on the held-out participant's unlabeled windows (transductive)",
+            "selftrain": "TS + DE/LP; LR self-trained on the test participant's unlabelled windows",
             "weighted": "TS + DE/LP; LR with training participants weighted by EEG similarity to the held-out one"}
     prose = {"base": "the reference pipeline", "align": "the reference pipeline with unsupervised drift correction",
              "fb7": "the reference pipeline with a seven-band filter bank",
